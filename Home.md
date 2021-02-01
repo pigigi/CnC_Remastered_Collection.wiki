@@ -50,11 +50,13 @@ CCMessageBox() - seems OOO.
 
 ### Class "architecture"
 
-GraphicViewPortClass is the base class for graphic buffers and contains a variety of useful drawing functions for pixels, lines rectangles text and textures. GraphicBuffer class derives from BufferClass, and also from GraphicViewport, which is described as "an actual instance of an allocated buffer". Uhhhhhhhhokwhatever. It implements the DirectDraw interface (so to speak).
+GraphicViewPortClass is the base class for graphic buffers and contains a variety of useful drawing functions for pixels, lines rectangles text and textures. GraphicBuffer class derives from BufferClass, and also from GraphicViewport, which is described as "an actual instance of an allocated buffer". Uhhhhhhhhokwhatever.
+
+GraphicBuffer's purpose seemingly is to implement the DirectDraw interface (so to speak) - BUT! Its parent class GraphicViewport also has a DD_Linear_Blit_To_Linear() function, which is a huge abstraction fail, especially considering its IsDirectDraw BOOL! Oh. Magah. This right here is sloppy design college students would feel shame for.
 
 The relationship between all these lovely classes is dubious and any attempt at visualizing it mentally is a surefire shortcut to dementia. Maybe GraphicBufferClass was created to add DirectDraw support in later versions of C&C. This could be inferred from looking at the history on github but I can't be assed.
 
-So, we have GraphicViewPortClass that derives from both GraphicBuffer and Buffer, although GraphicBuffer is NOT a Buffer - very intuitive, brilliant job, guys. Then GraphicBuffer-not-a-buffer-Class takes a pointer to BufferClass in its ctor, and also in its two Attach() methods. Declared next to each other, one of these returnsg VOID and the other void - ffs - one's buffer parameter is called **graphic_buff** and the other **video_buff** - why? Is there a functional difference here? NAMING MATTERS, PPL. Anyhoo. It's all a huge fucking mess. So there's a weird family thing going on here, but I also can't be assed to figure it out.
+So, we have GraphicViewPortClass that derives from both GraphicBuffer and Buffer, although GraphicBuffer is NOT a Buffer - very intuitive, brilliant job, guys. (Multipe inheritance wasn't as shunned back then and was common practice in C++ - and still is; multiple inheritance is very dangerous to sanity and extremely easy to abuse, as it is here, leading to atrocious bugs and hair loss - more examples to come; always prefer or at least consider composition for good, manageable and sensible code structure; lecture over) Then GraphicBuffer-not-a-buffer-Class takes a pointer to BufferClass in its ctor, and also in its two Attach() methods. Declared next to each other, one of these returns VOID and the other void - ffs - one's buffer parameter is called *graphic_buff* and the other *video_buff* - why? Is there a functional difference here? NAMING MATTERS, PPL. Anyhoo. It's all a huge fucking mess. So there's a weird family thing going on here, but I also can't be assed to figure it out.
 
 
 ### On to the useful stuff
