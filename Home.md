@@ -8,7 +8,7 @@ I didn't work on C&C. Although I am a programmer of some experience, in this cas
 
 Oh I can have a bit of a dirty mouth at times. Dirty fingers. Hm. Nevermind, forget it. S'all good fun! Anyway leave your panties unknotted, but do keep them on, ffs.
 
-Formatting will be a tad wonky so bear with me. It rubs me the wrong way too so I'll normalize it someday.
+Formatting will be a tad wonky so bear with me. It rubs me the wrong way too so there's a good chance I'll normalize it someday.
 
 
 ### Intention
