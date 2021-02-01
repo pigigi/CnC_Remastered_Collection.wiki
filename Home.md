@@ -35,13 +35,13 @@ The main entry point is DLLInterface. That's what drives the main loop: input, u
 
 ## Debugging
 
-Computer_Message() - prints a random AI chatter message to the top of the virtual screen. You have to set the camera against the top-left corner of the tactical view to see it as the text is **drawn on and over the actual map**. It will never go away as-is because the legacy multiplayer messages list Messages isn't updated by calling its Manage(). To do so, restore the commented block in CNC_Advance_Instance().
+Computer_Message() - prints a random AI chatter message to the top of the virtual screen. You have to set the camera against the top-left corner of the tactical view to see it as the text is *drawn on and over the actual map*. It will never go away as-is because the legacy multiplayer messages list Messages isn't updated by calling its Manage(). To do so, restore the commented block in CNC_Advance_Instance().
 
-::Messages.Add_Message() - is a step down to a lower level that allows providing string, font and style. **Messages** is the same MessageListClass (MSGLIST.H) that Computer_Message() writes into. The printed text also won't go away unless Messages.Manage() is restored as explained above.
+::Messages.Add_Message() - is a step down to a lower level that allows providing string, font and style. *Messages* is the same MessageListClass (MSGLIST.H) that Computer_Message() writes into. The printed text also won't go away unless Messages.Manage() is restored as explained above.
 
 VisiblePage.Print() - draws text to specified virtual pixel position for the rest of the frame, before the page gets blitted, resulting in a very brief flash. Pixel position can be obtained with Map.Coord_To_Pixel(). Will use last used font. To change the latter, you can use Set_Font() but providing the actual font data is troublesome. To avoid that, use...
 
-Simple_Text_Print() - prints text with font and style passed in last parameter. Prints to LogicPage, which is the graphic buffer currently set up as the "work" buffer by the DLLInterface loop, which means that Simple_Text_Print() will give results only if called from Draw_It() or other rendering function. This is why, for quick-n-dirty screen output, calling Print() on the VisiblePage is the super-hacky way to go.
+Simple_Text_Print() - prints text with font and style passed in last parameter. Prints to LogicPage, which is the graphic buffer currently set up as the "work" buffer by the DLLInterface loop, which probably explains why Simple_Text_Print() would give results only if called from Draw_It() or other rendering function. This is why, for quick-n-dirty screen output from any function, calling Print() on the VisiblePage is the super-hacky way to go.
 
 CCMessageBox() - seems OOO.
 
