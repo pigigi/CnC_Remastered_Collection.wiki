@@ -4,7 +4,7 @@
 
 ### Disclaimer
 
-I didn't work on C&C before. Although I am a programmer of some experience I'm just a hobbyist diving into the code base of one of the most memorable games of his childhood. Never even done much modding at all although I do know some stuff. Bit late to the party eh, but still. Just fucking around, y'know.
+I didn't work on C&C. Although I am a programmer of some experience, in this case I'm really just a hobbyist diving into the code base of one of the most memorable games of his childhood. Never even done much modding at all although I do know some stuff. Bit late to the party eh, but still. Just fucking around, y'know.
 
 Oh I can have a bit of a dirty mouth at times. Dirty fingers. Hm, forget it. S'all good fun! Anyway leave your panties unknotted, but do keep them on, ffs.
 
