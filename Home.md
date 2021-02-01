@@ -64,7 +64,7 @@ So, we have GraphicViewPortClass that derives from both GraphicBuffer and Buffer
 There are many of these buffer instances to consider and manipulate.
 
   - LogicPage, defined in DRAWBUFF.H, seems to store a pointer to the current work buffer. The swap is made in CNC_Advance_Instance().
-  - SeenBuf and HidPage, double-defined in GLOBALS.CPP and in EXTERNS.H. I reckon that in the end they refer to the same data. **stratospheric shrug**
+  - SeenBuf and HidPage, double-defined in GLOBALS.CPP and in EXTERNS.H. I reckon that in the end they refer to the same data. *stratospheric shrug*
   - VisiblePage, HiddenPage, also double-defined as above. VisiblePage is attached to SeenBuff, HiddenPage to HidPage (*slow clap*) in STARTUP.CPP:DLL_Startup().
   - VisiblePage: the buffer currently displayed on screen. Legacy code seems to only ever Clear() it, after playing movies, fading to black, drawing widescreen sidebars and whatnot. Note that sometimes it will then draw to *LogicPage*. Still, drawing to VisiblePage will have immediate effect and overwrite anything already rendered, until it is blitted away when rendering next frame begins. This works from anywhere/time in the code and hence is very useful for quick, temporary debug feedback. I didn't Un/Lock() it and it worked fine. Don't you ever dare to commit this sort of usage though.
   - HiddenPage: the inactive page from a previous frame's render? Clear()ed a lot. No effect if drawn/printed to.
