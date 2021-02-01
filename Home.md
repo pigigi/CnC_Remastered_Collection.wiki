@@ -52,7 +52,7 @@ CCMessageBox() - seems OOO.
 
 GraphicViewPortClass is the base class for graphic buffers and contains a variety of useful drawing functions for pixels, lines rectangles text and textures. GraphicBuffer class derives from BufferClass, and also from GraphicViewport, which is described as "an actual instance of an allocated buffer". Uhhhhhhhhokwhatever. It implements the DirectDraw interface (so to speak).
 
-The relationship between the two graphics classes is dubious. Maybe GraphicBufferClass was created to add DirectDraw support in later versions of C&C. This could be inferred from looking at the history on github but I can't be assed.
+The relationship between all these lovely classes is dubious and any attempt at visualizing it mentally is a surefire shortcut to dementia. Maybe GraphicBufferClass was created to add DirectDraw support in later versions of C&C. This could be inferred from looking at the history on github but I can't be assed.
 
 So, we have GraphicViewPortClass that derives from both GraphicBuffer and Buffer, although GraphicBuffer is NOT a Buffer - very intuitive, brilliant job, guys. Then GraphicBuffer-not-a-buffer-Class takes a pointer to BufferClass in its ctor, and also in its two Attach() methods. Declared next to each other, one of these returnsg VOID and the other void - ffs - one's buffer parameter is called **graphic_buff** and the other **video_buff** - why? Is there a functional difference here? NAMING MATTERS, PPL. Anyhoo. It's all a huge fucking mess. So there's a weird family thing going on here, but I also can't be assed to figure it out.
 
