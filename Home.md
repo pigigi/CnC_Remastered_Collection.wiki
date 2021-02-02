@@ -1,4 +1,4 @@
-# Notes on the CnC Remastered codebase
+# Notes on the CnC Remastered code base
 
 ## How to read this pond of chunky half-digested brain vomit
 
