@@ -17,7 +17,7 @@ Ok so, this isn't a tutorial, nor a technical reference. More a of a journal, re
 
 The sections are neither comprehensive nor complete. Just some labels to help bundle somewhat related notes together. Some tidbits may belong in several sections. I won't update the whole thing every time I add sections or notes so some notes may seem misplaced. I don't really care. From time to time I might go over some parts and reogranise a bit, so don't panic eh?
 
-Westwood were terrible half-baked programmers. Well, y'know, it was a different time, back when floats, divisions and function calls were pure decadence and documentation cost CPU cycles. I'm no hacker but shit, code readability mostly costs fuck all, starting with proper naming of variables and functions. C&C is an appalling mess of the worst programming practices, and frankly Petroglyph doesn't seem to have made much progress since the wild-west that were the 90s. So to cut it short(er), don't take the code you see in there as a good basis for learning how to program games, VCRs toasters or anything than can or can not be programmed for that matter. Your teammates will hate you - IF you ever get hired. So will I, and so will your friends, your family and your pets of all sexual identities and you will die alone and miserable like I will. You're better than that.
+Westwood were terrible half-baked programmers. It was a huge shock to me too! Well, y'know, it was a different time, back when floats, divisions and function calls were pure decadence and documentation cost CPU cycles. I'm no hacker but shit, code readability mostly costs fuck all, starting with proper naming of variables and functions. C&C is an appalling mess of the worst programming practices, and frankly Petroglyph doesn't seem to have made much progress since the wild-west that were the 90s. So to cut it short(er), don't take the code you see in there as a good basis for learning how to program games, VCRs toasters or anything than can or can not be programmed for that matter. Your teammates will hate you - IF you ever get hired. So will I, and so will your friends, your family and your pets of all sexual identities and you will die alone and miserable like I will. You're better than that.
 
 So yeah, this is also a big stinkin giant rant. Let's rant together. You know you want it. Let's rant together.
 
@@ -34,10 +34,10 @@ Slashes within symbols (variables or functions) denote a variation on said symbo
 
 Sometimes sentences that shouldn't be questions will stil end with a question mark. This is a quick hack to signify that I'm not all that certain - okay, even *less* certain, of what was just asserted.
 
+**TL;DR: mobile, interactive objects == "foot", "actor" or "sentient", NOT "unit".** I will try to refrain from using the common RTS term *unit* when referring to the latter mobile, interactive objects, because UnitClass is a type used to represent ground vehicles. The base class shared by mobile objects, including infantry, ground vehicles and aircraft (!), is *FootClass*, so I might use that, foot, in some cases. A no-brainer would be mob, which I might also use. A modern term for interactive entities is *actor*, famously made famous by the Unreal engine. Finally, I came across the term "sentient" in a comment in the C&C code base that left an impression of sorts on me, so don't jump if you see it at one point or another.
+
 
 ## Architecture
-
-The whole engine abuses and misuses inheritance to combine smaller features into fully functional types. Ok, I'll admit, they boys are unto something here, there was a noble intention, learned in kindergarten but still. Anyway, the result is this: everything is everything. For example, because every combative object derives from TarCom to inherit its battle features, every infantry IS a turret. Bra-fucking-vo. That makes all the sense in the fucking universe. In addition, nothing can ever change at runtime, with the static, unwieldy monolithism being remedied to by setting flags that must be checked every frame, for every object, to enable and disable each and every possible behavior. Le. Fucking. Ugh! Huge, huge waste, in both memory and processing time, let alone brain matter, for the reader and everyone else involved. So very terrible.
 
 The main entry point is DLLInterface. That's what drives the main loop: input, update and rendering and all that. It doesn't do much itself but that's where it all begins. CNC_Advance_Instance() is the real update function. It is based on CONQUER.CPP::Main_Loop(), which appears to be dead code.
 
@@ -45,15 +45,18 @@ CONQUER.H/CPP used to be the heart of the game but now has many dead functions.
 
 DEFINES.H is full of juicy goodness.
 
-TYPE.H contains the declaration and definition of monst/all? interactive objects in the game, sometimes called actors nowadays. I will try to refrain from using the common RTS term *unit* when referring to the latter because UnitClass is the type representing vehicles. Let's use uh, let's say, the base class for that, Object, even though it seems very abstract to me because of my personal, contemporary experience with it, but whatever.
+TYPE.H contains the declaration and definition of monst/all? interactive objects in the game.
 
 A team in the game is represented by HouseClass. These include singleplayer GDI and NOD, ambivalent multiplayer entries, civilians and more.
 
 TechnoClass is the basis for buildings, infantry, units and aircraft (and more?), in other words everything a house owns and commands - and conquers. *snort*
 
-BDATA.CPP, IDATA.CPP, UDATA, ADATA.CPP, etc. contain the *TypeClass "template" objects for all units - DAMMIT - in the game, ie the read-only shared data defining their behavior and performance. There is one instance for every specific ~~unit~~ object "type".
+BDATA.CPP, IDATA.CPP, UDATA, ADATA.CPP, etc. contain the *TypeClass "template" objects for all units - DAMMIT - in the game, ie the read-only shared data defining their behavior and performance. There is one instance for every specific ~~unit~~ sentient "type".
 
-TarComClass, short for targeting computer *fart*, is the base class for combat-enabled ojects. It derives from TurretClass. 
+### Object hierarchy
+
+The whole tree can be found somewhere in a big comment. I'll point to it here whenever I find it again.
+
 
 ## Style
 
@@ -62,6 +65,27 @@ Again, a lot if not most is global. Global functions, global variables. Not alwa
 Most classes end in -Class, about which I already babbled my derision. The file declaring said class will often be the class-less class name, .H, all caps. Don't forget to check out the Win32Lib folder, which contains platform-specific gfx and audio implementations but also GUI.
 
 Function names are written as Function_Name(), variables like var_iables, although the names of the latter are rarely descriptive and underscores scarce in their case.
+
+Enums are readily misused to define general, unrelated constants in the laziest way possible.
+
+The whole engine abuses and misuses inheritance to combine smaller features into fully functional types. Ok, I'll admit, the boys are unto something here, there was a noble intention, learned in kindergarten but still. Anyway, the result is this: many things are more things than they should BE. A tank ISN'T a turret, it HAS a turret. These giant inheritance chains lead to clashes in naming members, forcing awkward naming schemes that just keep getting worse along the descendants, and fuck help you if you happen to override a virtual function you didn't even know existed! In addition, nothing can ever change at runtime, with the static, unwieldy monolithism being remedied to by setting flags that must be checked every frame, for every object, to enable and disable each and every possible behavior. Le. Fucking. Ugh! Huge, huge waste, in both memory and processing time, let alone brain matter, for the reader and everyone else involved. So very terrible.
+
+Let's look at the hierarchy describing the screen area. SidebarClass defines SideX and SideY values. The names are redundant; "Side" is meant to specify that these X and Y values relate to the Sidebar; they could've named them SidebarX and SidebarY. Now, they couldn't simply be named X and Y, as anyone with a head would expect, because every other class in the fucking hierarchy could also have identically-named X and Y values! Interestingly, SidebarClass also introduces a non-virtual Activate() method, which is a damn generic name to not collide, but, C++ being C++ and not requiring the addition of the virtual keyword to override a virtual method defined earlier in the hierarchy, Activate() very well could be virtual. The ony way to know is to dig all the way back to the very first base class, an utterly unecessary and irritating process.
+
+Going back up one step in the hierarchy we find PowerClass. Oh look at all these lovely member variables: PowX, PowY, PowWidth, PowHeight, PowLineSpace, PowLineWidth....... Beautiful. Also note how every class in the hierarchy seems to define its own IsToRedraw:1, stomping all over their parents'.
+
+Ohmylol, it gets better. SidebarClass also defines a bunch of dimension values, among which:
+```
+int SideBarWidth;					// width of the sidebar
+int SideWidth;						// width of the sidebar
+```
+*keyboard drop*
+
+*picks up keyboard*
+
+Wow, what??? Seriously man, how many less fucks can one give?
+
+Long story short: inheritance usually isn't what you need, nor what you think it is, for that matter.
 
 
 ## Debugging
@@ -107,7 +131,15 @@ There's also Buffer_To_Page(), so I'm not quite sure what's what and when to use
 
 ### The screen
 
-Map : GScreenClass : VectorClass<CellClass>
+TabClass : the bar at the top  
+SidebarClass : the vertical bar area on the right with the construction options  
+    SidebarStrip : ohmgah, composition! A strip of options, ie building vs sentients  
+PowerClass : the colored power generation/consumption bar  
+RadarClass : the minimap  
+DisplayClass : implements the *tactical map*, showing the play area, handling the blitting and scrolling of the map  
+Map : the whole of the logical map, on-screen or not, to which I often wrongly refer to as the virtual screen  
+GScreenClass  
+VectorClass<CellClass>
 
 
 ### On to the useful stuff
@@ -121,9 +153,9 @@ There are many of these buffer instances to consider and manipulate.
   - HiddenPage: the inactive page from a previous frame's render? Clear()ed a lot. No effect if drawn/printed to.
   - SeenBuff: OMFG. This is weird and hilarious and full of cringe. SeenBuff is an instance of GraphicsViewportClass that is initialized to VisiblePage in GLOBALS.CPP. I don't know why, but so far so good. The fun part is that GraphicsViewportClass::ctor() takes a pointer to a GraphicsBufferClass - WHICH IS A CHILD CLASS OF THE ONE WANTING A POINTER TO IT. Don't do this, kids. Like any self-respecting swinger, parents shouldn't be aware of their children. This creates a horrible cyclic dependency that, although easily solved with a forward declaration, makes absolutely no sense.
 
-Use GraphicBufferClass::Lock() and Unlock() when drawing for speed and presumably to block the (MT'd?) rendering process until you're done. I
+Use GraphicBufferClass::Lock() and Unlock() when drawing for speed and presumably to block the (MT'd?) rendering process until you're done. I didn't when drawing debug feedback and my dick didn't burst into flame so knock yourself out.
 
-Map.Coord_To_Pixel() -- main way of converting a game coordinate to a pixel position, printing or drawing to screen for instance.
+Map.Coord_To_Pixel() - defined in DisplayClass, main way of converting a game coordinate to a pixel position, printing or drawing to screen for instance.
 
 Techno.Lines contains a list of data structures that will automatically get drawn as lines to screen. This is how the laser obelisks begin rendering their pew pew.
 
