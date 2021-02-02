@@ -32,7 +32,7 @@ All classes are appended with *Class, which of course is blatantly retarded a st
 
 Slashes within symbols (variables or functions) denote a variation on said symbol. Seen/HidBuff refers to SeenBuff and/or HidBuff, Bit_It_In/Scale() refers to Bit_It_In() and/or Bit_It_In_Scale(). Exact meaning varies. Use your head and you'll do fine, I promise.
 
-Sometimes sentences that shouldn't be questions will stil end with a question mark. This is a quick hack to signify that I'm not all that certain - okay, even *less* certain, of what was just asserted.
+Sometimes sentences that shouldn't be questions will still end with a question mark. This is a quick hack to signify that I'm not all that certain - okay, even *less* certain, of what was just asserted.
 
 **TL;DR: mobile, interactive objects == "foot", "actor" or "sentient", NOT "unit".** I will try to refrain from using the common RTS term *unit* when referring to the latter mobile, interactive objects, because UnitClass is a type used to represent ground vehicles. The base class shared by mobile objects, including infantry, ground vehicles and aircraft (!), is *FootClass*, so I might use that, foot, in some cases. A no-brainer would be mob, which I might also use. A modern term for interactive entities is *actor*, famously made famous by the Unreal engine. Finally, I came across the term "sentient" in a comment in the C&C code base that left an impression of sorts on me, so don't jump if you see it at one point or another.
 
@@ -51,11 +51,11 @@ A team in the game is represented by HouseClass. These include singleplayer GDI 
 
 TechnoClass is the basis for buildings, infantry, units and aircraft (and more?), in other words everything a house owns and commands - and conquers. *snort*
 
-BDATA.CPP, IDATA.CPP, UDATA, ADATA.CPP, etc. contain the *TypeClass "template" objects for all units - DAMMIT - in the game, ie the read-only shared data defining their behavior and performance. There is one instance for every specific ~~unit~~ sentient "type".
+BDATA.CPP, IDATA.CPP, UDATA, ADATA.CPP, etc. contain the *TypeClass "template" objects for all technos in the game, ie the read-only shared data defining their nature, behavior and performance. There is one instance for every specific "type".
 
 ### Object hierarchy
 
-The whole tree can be found somewhere in a big comment. I'll point to it here whenever I find it again.
+The whole ObjectClass tree can be found somewhere in a big comment. I'll point to it here whenever I find it again.
 
 
 ## Style
@@ -99,6 +99,10 @@ VisiblePage.Print() - draws text to specified virtual pixel position for the res
 Simple_Text_Print() - prints text with font and style passed in last parameter. Prints to LogicPage, which is the graphic buffer currently set up as the "work" buffer by the DLLInterface loop, which probably explains why Simple_Text_Print() would give results only if called from Draw_It() or other rendering function. This is why, for quick-n-dirty screen output from any function, calling Print() on the VisiblePage is the super-hacky way to go.
 
 CCMessageBox() - seems OOO.
+
+OutputDebugString() - goes to debugger, of course. Seen commented out in some places but requires attaching to two executables after a game was started, as the dll isn't loaded before. It's a process I never found myself in need of suffering through so I've already said more than enough.
+
+I also like to crash the dll by writing to an illegal memory location when I need to test whether a function is dead code.
 
 
 ## Drawing
