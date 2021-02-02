@@ -6,7 +6,7 @@
 
 I didn't work on C&C. Although I am a programmer of some experience, in this case I'm really just a hobbyist diving into the code base of one of the most memorable games of his childhood. Never even done much modding at all although I do know some stuff. Bit late to the party eh, but still. Just fucking around, y'know.
 
-Now might be a good time to express a warning concerning my occasional dirty mouth. Dirty fingers. Hm. Nevermind, forget it. S'all good fun! Just take it east and leave your panties unknotted, but do keep them on, ffs.
+Now might be a good time to express a warning concerning my occasional dirty mouth. Dirty fingers. Hm. Nevermind, forget it. S'all good fun! Just take it easy and leave your panties unknotted, but do keep them on, ffs.
 
 Formatting will be a tad wonky so bear with me. It rubs me the wrong way too so there's a good chance I'll normalize it someday.
 
