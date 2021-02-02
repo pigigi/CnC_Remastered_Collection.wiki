@@ -55,7 +55,7 @@ BDATA.CPP, IDATA.CPP, UDATA, ADATA.CPP, etc. contain the *TypeClass "template" o
 
 ### Object hierarchy
 
-The whole ObjectClass tree can be found somewhere in a big comment. I'll point to it here whenever I find it again.
+The class trees for the game's main players can be found in ascii at the top of REAL.H or FUNCTION.H.
 
 
 ## Style
